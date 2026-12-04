@@ -1,0 +1,52 @@
+city_pack: mumbai
+start_iso: "2026-06-15T06:00:00+00:00"
+seeds: [101, 202, 303, 404, 505]
+cases_per_seed: 400
+step_minutes_per_case: 3
+monsoon_probability: 0.25
+
+origin_bounds:
+  lat_min: 18.91
+  lat_max: 19.22
+  lon_min: 72.81
+  lon_max: 72.94
+
+condition_weights:
+  stroke: 0.22
+  heart_attack: 0.22
+  major_trauma: 0.22
+  pregnancy_childbirth: 0.14
+  cardiac_arrest: 0.10
+  other_critical: 0.10
+
+age_band_weights:
+  adult: 0.62
+  older: 0.24
+  teen: 0.06
+  child: 0.05
+  infant: 0.03
+
+adverse_scenarios:
+  all_feeds_down:
+    description: "100% observation feed outage (Tier A/B feeds emit nothing; ReadyRoute relies on priors and static capabilities)"
+    cases_per_seed: 100
+    feed_dropout: 1.0
+  stale_only:
+    description: "All snapshots forced stale (observed_at shifted 95 minutes into the past, past TTL*3 cutoff)"
+    cases_per_seed: 100
+    force_stale_minutes: 95
+  high_noise:
+    description: "45% optimistic/corrupted readiness observations (false-available beds/CT/specialist signals)"
+    cases_per_seed: 100
+    noise_rate: 0.45
+
+sensitivity:
+  cases_per_seed: 80
+  seeds: [101, 202, 303]
+  ttl_scales: [0.5, 1.0, 2.0]
+  kappa_scales: [0.5, 1.0, 1.5]
+  discovery_delays: [5.0, 10.0, 20.0]
+
+ml_ablation:
+  cases_per_seed: 200
+  seeds: [101, 202, 303, 404, 505]

@@ -125,14 +125,33 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Requires `TMPDIR=/tmp` in sandboxes with long `$TMPDIR` paths for Chromium Unix sockets; in headless browser contexts without granted geolocation permission, `"Use GPS"` falls back after 350ms to Mumbai Central coordinates (`19.0176, 72.8562`) with disclosure pill.
 
 ## M8: Scenario Runner, Baselines, Sensitivity
-- **State:** In progress
-- **Command:** `make scenarios`
-- **Output:** Pending M8 implementation
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `make scenarios && make audit`
+- **Output:**
+```text
+=== ReadyRoute M8 Evaluation (city_pack=mumbai, n_hospitals=36) ===
+Pre-registration SHA-256 verified:
+  eval/scenarios.yaml: d6a53e09c6c3b7d5...
+  eval/baselines.py: 6d0aef3caf79cf5f...
+  eval/run_scenarios.py: 96a24598bbeb7d5b...
+
+Main Benchmark (n=2,000):
+  B0          | mean_ttc=23.46m | p90_ttc=48.47m | mismatch=41.90% | secondary=41.90%
+  B1          | mean_ttc=16.52m | p90_ttc=32.52m | mismatch= 1.35% | secondary= 1.35%
+  ReadyRoute  | mean_ttc=17.17m | p90_ttc=32.73m | mismatch= 0.70% | secondary= 0.70%
+
+ML Ablation:
+  with_ml:    MAE=2.72m, P90_cov=88.1%
+  without_ml: MAE=2.71m, P90_cov=82.0%
+
+Completed in 455.84s -> eval/results.json, eval/RESULTS.md
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Simulated results from seeded synthetic data; not evidence of real-world impact. Under low simulated bed-saturation conditions, ReadyRoute halves mismatch rate vs static capability matching (`B1`: `1.35%` -> `0.70%`) at a `+0.65m` mean TTC conservatism cost (`17.17m` vs `16.52m`).
 
 ## M9: Docs, Tinyville City Pack, Final Audit
-- **State:** Not started
-- **Command:** `pytest tests/acceptance -k "A17" && make audit`
+- **State:** In progress
+- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v && make verify-frozen && make audit`
 - **Output:** Pending M9
 - **Known issues:** None yet
 
@@ -142,5 +161,5 @@ AUDIT PASSED (0 issues).
 None.
 
 ## What does not work
-- Evaluation scenario runner (`eval/`), `tinyville` city pack, and final documentation (`M8`–`M9`) are not implemented yet.
+- `tinyville` second city pack and final `docs/` (`M9`) are not implemented yet.
 - Docker / PostGIS / local OSRM server binaries and SMS/WhatsApp provider credentials are not configured in the current host environment (explicitly stubbed in `STUBS.md`).

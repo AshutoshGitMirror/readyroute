@@ -1,0 +1,394 @@
+{
+  "generated_at_utc": "2026-12-04T16:33:10.067282+00:00",
+  "provenance": "simulated",
+  "disclaimer": "Simulated results from seeded synthetic data; not evidence of real-world impact.",
+  "elapsed_s": 455.84,
+  "prereg_sha256": {
+    "eval/scenarios.yaml": "d6a53e09c6c3b7d5ef016eb810df87c3b00d1a1f8420146a646d2efc38b92a3b",
+    "eval/baselines.py": "6d0aef3caf79cf5fe102e98d13db7466c4776542a6cdf220cf63195ee97d3671",
+    "eval/run_scenarios.py": "96a2f359b3c14601066f685a1225607a19116212f32f31440067d8316c88fd29"
+  },
+  "main_benchmark": {
+    "B0": {
+      "n": 2000,
+      "mean_time_to_care_min": 23.46,
+      "median_time_to_care_min": 19.13,
+      "p90_time_to_care_min": 48.47,
+      "mean_travel_time_min": 12.22,
+      "mismatch_rate": 0.419,
+      "secondary_transfer_rate": 0.419,
+      "eta_mae_min": 1.81,
+      "eta_rmse_min": 3.01,
+      "p90_eta_coverage": 0.9045
+    },
+    "B1": {
+      "n": 2000,
+      "mean_time_to_care_min": 16.52,
+      "median_time_to_care_min": 13.32,
+      "p90_time_to_care_min": 32.52,
+      "mean_travel_time_min": 16.19,
+      "mismatch_rate": 0.0135,
+      "secondary_transfer_rate": 0.0135,
+      "eta_mae_min": 2.56,
+      "eta_rmse_min": 4.3,
+      "p90_eta_coverage": 0.8855
+    },
+    "ReadyRoute": {
+      "n": 2000,
+      "mean_time_to_care_min": 17.17,
+      "median_time_to_care_min": 14.32,
+      "p90_time_to_care_min": 32.73,
+      "mean_travel_time_min": 17.0,
+      "mismatch_rate": 0.007,
+      "secondary_transfer_rate": 0.007,
+      "eta_mae_min": 2.69,
+      "eta_rmse_min": 4.49,
+      "p90_eta_coverage": 0.8775
+    }
+  },
+  "adverse_scenarios": {
+    "all_feeds_down": {
+      "B0": {
+        "n": 500,
+        "mean_time_to_care_min": 24.71,
+        "median_time_to_care_min": 20.74,
+        "p90_time_to_care_min": 49.38,
+        "mean_travel_time_min": 12.53,
+        "mismatch_rate": 0.45,
+        "secondary_transfer_rate": 0.45,
+        "eta_mae_min": 2.01,
+        "eta_rmse_min": 3.46,
+        "p90_eta_coverage": 0.864
+      },
+      "B1": {
+        "n": 500,
+        "mean_time_to_care_min": 17.22,
+        "median_time_to_care_min": 14.66,
+        "p90_time_to_care_min": 32.98,
+        "mean_travel_time_min": 16.96,
+        "mismatch_rate": 0.008,
+        "secondary_transfer_rate": 0.008,
+        "eta_mae_min": 2.72,
+        "eta_rmse_min": 4.55,
+        "p90_eta_coverage": 0.844
+      },
+      "ReadyRoute": {
+        "n": 500,
+        "mean_time_to_care_min": 17.29,
+        "median_time_to_care_min": 14.9,
+        "p90_time_to_care_min": 32.66,
+        "mean_travel_time_min": 17.14,
+        "mismatch_rate": 0.004,
+        "secondary_transfer_rate": 0.004,
+        "eta_mae_min": 2.83,
+        "eta_rmse_min": 4.69,
+        "p90_eta_coverage": 0.852
+      }
+    },
+    "stale_only": {
+      "B0": {
+        "n": 500,
+        "mean_time_to_care_min": 24.71,
+        "median_time_to_care_min": 20.74,
+        "p90_time_to_care_min": 49.38,
+        "mean_travel_time_min": 12.53,
+        "mismatch_rate": 0.45,
+        "secondary_transfer_rate": 0.45,
+        "eta_mae_min": 2.01,
+        "eta_rmse_min": 3.46,
+        "p90_eta_coverage": 0.864
+      },
+      "B1": {
+        "n": 500,
+        "mean_time_to_care_min": 17.22,
+        "median_time_to_care_min": 14.66,
+        "p90_time_to_care_min": 32.98,
+        "mean_travel_time_min": 16.96,
+        "mismatch_rate": 0.008,
+        "secondary_transfer_rate": 0.008,
+        "eta_mae_min": 2.72,
+        "eta_rmse_min": 4.55,
+        "p90_eta_coverage": 0.844
+      },
+      "ReadyRoute": {
+        "n": 500,
+        "mean_time_to_care_min": 17.27,
+        "median_time_to_care_min": 14.9,
+        "p90_time_to_care_min": 32.66,
+        "mean_travel_time_min": 17.12,
+        "mismatch_rate": 0.004,
+        "secondary_transfer_rate": 0.004,
+        "eta_mae_min": 2.82,
+        "eta_rmse_min": 4.69,
+        "p90_eta_coverage": 0.854
+      }
+    },
+    "high_noise": {
+      "B0": {
+        "n": 500,
+        "mean_time_to_care_min": 24.71,
+        "median_time_to_care_min": 20.74,
+        "p90_time_to_care_min": 49.38,
+        "mean_travel_time_min": 12.53,
+        "mismatch_rate": 0.45,
+        "secondary_transfer_rate": 0.45,
+        "eta_mae_min": 2.01,
+        "eta_rmse_min": 3.46,
+        "p90_eta_coverage": 0.864
+      },
+      "B1": {
+        "n": 500,
+        "mean_time_to_care_min": 17.22,
+        "median_time_to_care_min": 14.66,
+        "p90_time_to_care_min": 32.98,
+        "mean_travel_time_min": 16.96,
+        "mismatch_rate": 0.008,
+        "secondary_transfer_rate": 0.008,
+        "eta_mae_min": 2.72,
+        "eta_rmse_min": 4.55,
+        "p90_eta_coverage": 0.844
+      },
+      "ReadyRoute": {
+        "n": 500,
+        "mean_time_to_care_min": 18.01,
+        "median_time_to_care_min": 15.61,
+        "p90_time_to_care_min": 33.4,
+        "mean_travel_time_min": 17.82,
+        "mismatch_rate": 0.006,
+        "secondary_transfer_rate": 0.006,
+        "eta_mae_min": 2.88,
+        "eta_rmse_min": 4.79,
+        "p90_eta_coverage": 0.842
+      }
+    }
+  },
+  "sensitivity": {
+    "ttl": [
+      {
+        "ttl_scale": 0.5,
+        "n": 240,
+        "mean_time_to_care_min": 17.35,
+        "median_time_to_care_min": 15.11,
+        "p90_time_to_care_min": 31.94,
+        "mean_travel_time_min": 17.18,
+        "mismatch_rate": 0.0083,
+        "secondary_transfer_rate": 0.0083,
+        "eta_mae_min": 2.84,
+        "eta_rmse_min": 4.74,
+        "p90_eta_coverage": 0.8167
+      },
+      {
+        "ttl_scale": 1.0,
+        "n": 240,
+        "mean_time_to_care_min": 17.44,
+        "median_time_to_care_min": 15.1,
+        "p90_time_to_care_min": 31.94,
+        "mean_travel_time_min": 17.27,
+        "mismatch_rate": 0.0083,
+        "secondary_transfer_rate": 0.0083,
+        "eta_mae_min": 2.83,
+        "eta_rmse_min": 4.74,
+        "p90_eta_coverage": 0.8167
+      },
+      {
+        "ttl_scale": 2.0,
+        "n": 240,
+        "mean_time_to_care_min": 17.53,
+        "median_time_to_care_min": 15.2,
+        "p90_time_to_care_min": 32.64,
+        "mean_travel_time_min": 17.46,
+        "mismatch_rate": 0.0042,
+        "secondary_transfer_rate": 0.0042,
+        "eta_mae_min": 2.79,
+        "eta_rmse_min": 4.67,
+        "p90_eta_coverage": 0.8125
+      }
+    ],
+    "kappa": [
+      {
+        "kappa_scale": 0.5,
+        "n": 240,
+        "mean_time_to_care_min": 17.44,
+        "median_time_to_care_min": 15.1,
+        "p90_time_to_care_min": 31.94,
+        "mean_travel_time_min": 17.27,
+        "mismatch_rate": 0.0083,
+        "secondary_transfer_rate": 0.0083,
+        "eta_mae_min": 2.83,
+        "eta_rmse_min": 4.74,
+        "p90_eta_coverage": 0.8167
+      },
+      {
+        "kappa_scale": 1.0,
+        "n": 240,
+        "mean_time_to_care_min": 17.44,
+        "median_time_to_care_min": 15.1,
+        "p90_time_to_care_min": 31.94,
+        "mean_travel_time_min": 17.27,
+        "mismatch_rate": 0.0083,
+        "secondary_transfer_rate": 0.0083,
+        "eta_mae_min": 2.83,
+        "eta_rmse_min": 4.74,
+        "p90_eta_coverage": 0.8167
+      },
+      {
+        "kappa_scale": 1.5,
+        "n": 240,
+        "mean_time_to_care_min": 17.27,
+        "median_time_to_care_min": 15.1,
+        "p90_time_to_care_min": 31.88,
+        "mean_travel_time_min": 17.2,
+        "mismatch_rate": 0.0042,
+        "secondary_transfer_rate": 0.0042,
+        "eta_mae_min": 2.77,
+        "eta_rmse_min": 4.66,
+        "p90_eta_coverage": 0.8208
+      }
+    ],
+    "discovery_delay": [
+      {
+        "discovery_delay_min": 5.0,
+        "ReadyRoute": {
+          "n": 240,
+          "mean_time_to_care_min": 17.31,
+          "median_time_to_care_min": 15.04,
+          "p90_time_to_care_min": 31.94,
+          "mean_travel_time_min": 17.18,
+          "mismatch_rate": 0.0083,
+          "secondary_transfer_rate": 0.0083,
+          "eta_mae_min": 2.81,
+          "eta_rmse_min": 4.72,
+          "p90_eta_coverage": 0.8167
+        },
+        "B0": {
+          "n": 240,
+          "mean_time_to_care_min": 21.44,
+          "median_time_to_care_min": 17.25,
+          "p90_time_to_care_min": 42.49,
+          "mean_travel_time_min": 12.19,
+          "mismatch_rate": 0.4417,
+          "secondary_transfer_rate": 0.4417,
+          "eta_mae_min": 2.08,
+          "eta_rmse_min": 3.71,
+          "p90_eta_coverage": 0.85
+        },
+        "B1": {
+          "n": 240,
+          "mean_time_to_care_min": 16.28,
+          "median_time_to_care_min": 14.25,
+          "p90_time_to_care_min": 31.19,
+          "mean_travel_time_min": 16.23,
+          "mismatch_rate": 0.0042,
+          "secondary_transfer_rate": 0.0042,
+          "eta_mae_min": 2.69,
+          "eta_rmse_min": 4.5,
+          "p90_eta_coverage": 0.8125
+        }
+      },
+      {
+        "discovery_delay_min": 10.0,
+        "ReadyRoute": {
+          "n": 240,
+          "mean_time_to_care_min": 17.44,
+          "median_time_to_care_min": 15.1,
+          "p90_time_to_care_min": 31.94,
+          "mean_travel_time_min": 17.27,
+          "mismatch_rate": 0.0083,
+          "secondary_transfer_rate": 0.0083,
+          "eta_mae_min": 2.83,
+          "eta_rmse_min": 4.74,
+          "p90_eta_coverage": 0.8167
+        },
+        "B0": {
+          "n": 240,
+          "mean_time_to_care_min": 23.65,
+          "median_time_to_care_min": 19.98,
+          "p90_time_to_care_min": 47.49,
+          "mean_travel_time_min": 12.19,
+          "mismatch_rate": 0.4417,
+          "secondary_transfer_rate": 0.4417,
+          "eta_mae_min": 2.08,
+          "eta_rmse_min": 3.71,
+          "p90_eta_coverage": 0.85
+        },
+        "B1": {
+          "n": 240,
+          "mean_time_to_care_min": 16.31,
+          "median_time_to_care_min": 14.25,
+          "p90_time_to_care_min": 31.19,
+          "mean_travel_time_min": 16.23,
+          "mismatch_rate": 0.0042,
+          "secondary_transfer_rate": 0.0042,
+          "eta_mae_min": 2.69,
+          "eta_rmse_min": 4.5,
+          "p90_eta_coverage": 0.8125
+        }
+      },
+      {
+        "discovery_delay_min": 20.0,
+        "ReadyRoute": {
+          "n": 240,
+          "mean_time_to_care_min": 17.51,
+          "median_time_to_care_min": 15.48,
+          "p90_time_to_care_min": 32.64,
+          "mean_travel_time_min": 17.39,
+          "mismatch_rate": 0.0042,
+          "secondary_transfer_rate": 0.0042,
+          "eta_mae_min": 2.75,
+          "eta_rmse_min": 4.65,
+          "p90_eta_coverage": 0.8292
+        },
+        "B0": {
+          "n": 240,
+          "mean_time_to_care_min": 28.06,
+          "median_time_to_care_min": 23.57,
+          "p90_time_to_care_min": 57.49,
+          "mean_travel_time_min": 12.19,
+          "mismatch_rate": 0.4417,
+          "secondary_transfer_rate": 0.4417,
+          "eta_mae_min": 2.08,
+          "eta_rmse_min": 3.71,
+          "p90_eta_coverage": 0.85
+        },
+        "B1": {
+          "n": 240,
+          "mean_time_to_care_min": 16.35,
+          "median_time_to_care_min": 14.25,
+          "p90_time_to_care_min": 31.42,
+          "mean_travel_time_min": 16.23,
+          "mismatch_rate": 0.0042,
+          "secondary_transfer_rate": 0.0042,
+          "eta_mae_min": 2.69,
+          "eta_rmse_min": 4.5,
+          "p90_eta_coverage": 0.8125
+        }
+      }
+    ]
+  },
+  "ml_ablation": {
+    "with_ml": {
+      "n": 1000,
+      "mean_time_to_care_min": 17.66,
+      "median_time_to_care_min": 15.08,
+      "p90_time_to_care_min": 32.86,
+      "mean_travel_time_min": 17.5,
+      "mismatch_rate": 0.005,
+      "secondary_transfer_rate": 0.005,
+      "eta_mae_min": 2.72,
+      "eta_rmse_min": 4.49,
+      "p90_eta_coverage": 0.881
+    },
+    "without_ml": {
+      "n": 1000,
+      "mean_time_to_care_min": 17.68,
+      "median_time_to_care_min": 15.1,
+      "p90_time_to_care_min": 32.86,
+      "mean_travel_time_min": 17.53,
+      "mismatch_rate": 0.005,
+      "secondary_transfer_rate": 0.005,
+      "eta_mae_min": 2.71,
+      "eta_rmse_min": 4.55,
+      "p90_eta_coverage": 0.82
+    }
+  }
+}
