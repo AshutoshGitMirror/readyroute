@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { CrewPWA } from "./pages/CrewPWA";
 import { DispatcherConsole } from "./pages/DispatcherConsole";
+import { FamilyTracker } from "./pages/FamilyTracker";
 import { HospitalDashboard } from "./pages/HospitalDashboard";
 
 function getRoute(): string {
@@ -32,14 +34,8 @@ export const App: React.FC = () => {
   }
 
   if (route.startsWith("/family/")) {
-    return (
-      <div className="main-wrap">
-        <div className="card">
-          <h2>Family Ambulance Tracker</h2>
-          <div className="muted">Full Family Tracker view implemented in M7.</div>
-        </div>
-      </div>
-    );
+    const token = route.slice("/family/".length).split("/")[0] || "";
+    return <FamilyTracker token={token} />;
   }
 
   return (
@@ -77,7 +73,7 @@ export const App: React.FC = () => {
         </nav>
 
         <div className="status-pills">
-          <span className={`pill ${online ? "ok" : "warn"}`}>
+          <span className={`pill ${online ? "ok" : "warn"}`} data-testid="connection-status">
             {online ? "Online" : "Offline"}
           </span>
         </div>
@@ -86,12 +82,7 @@ export const App: React.FC = () => {
       <main className="main-wrap">
         {route.startsWith("/hospital") && <HospitalDashboard />}
         {route.startsWith("/dispatcher") && <DispatcherConsole />}
-        {route.startsWith("/crew") && (
-          <div className="card">
-            <h2>Ambulance Crew Intake (PWA)</h2>
-            <p className="muted">3-tap intake and offline IndexedDB action queue scheduled for M7.</p>
-          </div>
-        )}
+        {route.startsWith("/crew") && <CrewPWA />}
 
         <footer className="footer-disclaimer">
           <span>Decision support only. Not a substitute for clinical judgement.</span>

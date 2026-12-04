@@ -106,15 +106,28 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Requires `TMPDIR=/tmp` when running Chromium inside sandboxes with long default `$TMPDIR` paths (Unix socket length limit); MapLibre uses OSM raster tiles when online and falls back gracefully without crashing when offline.
 
 ## M7: Crew PWA (Offline) and Family Tracker
-- **State:** In progress
-- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v tests/acceptance/test_acceptance.py -k "test_a13_ or test_a15_ or test_a16_" && make audit`
-- **Output:** Pending M7 implementation
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v tests/acceptance/test_acceptance.py -k "test_a13_ or test_a15_ or test_a16_" && TMPDIR=/tmp ./web/node_modules/.bin/playwright test tests/e2e/crew_family.spec.ts tests/e2e/hospital_dispatcher.spec.ts && make audit`
+- **Output:**
+```text
+tests/acceptance/test_acceptance.py::test_a13_offline PASSED             [ 33%]
+tests/acceptance/test_acceptance.py::test_a15_override PASSED            [ 66%]
+tests/acceptance/test_acceptance.py::test_a16_provenance_labels PASSED   [100%]
+================= 3 passed, 18 deselected, 1 warning in 34.93s =================
+
+Running 2 tests using 2 workers
+  ✓  2 tests/e2e/crew_family.spec.ts:3:1 › M7: Crew 3-tap intake, 1-tap override chip without confirmation, and Family Tracker 3-field view (8.5s)
+  ✓  1 tests/e2e/hospital_dispatcher.spec.ts:3:1 › M6: Hospital Dashboard readiness + pre-alert + diversion and Dispatcher Console map + monsoon + closure + override (18.9s)
+  2 passed (32.3s)
+
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Requires `TMPDIR=/tmp` in sandboxes with long `$TMPDIR` paths for Chromium Unix sockets; in headless browser contexts without granted geolocation permission, `"Use GPS"` falls back after 350ms to Mumbai Central coordinates (`19.0176, 72.8562`) with disclosure pill.
 
 ## M8: Scenario Runner, Baselines, Sensitivity
-- **State:** Not started
+- **State:** In progress
 - **Command:** `make scenarios`
-- **Output:** Pending M8
+- **Output:** Pending M8 implementation
 - **Known issues:** None yet
 
 ## M9: Docs, Tinyville City Pack, Final Audit
@@ -129,5 +142,5 @@ AUDIT PASSED (0 issues).
 None.
 
 ## What does not work
-- Crew PWA (`/crew` 3-tap intake + offline Service Worker + IndexedDB queue), Family Tracker (`/family/{token}`), evaluation runner (`eval/`), `tinyville` city pack, and final docs (`M7`–`M9`) are not implemented yet.
+- Evaluation scenario runner (`eval/`), `tinyville` city pack, and final documentation (`M8`–`M9`) are not implemented yet.
 - Docker / PostGIS / local OSRM server binaries and SMS/WhatsApp provider credentials are not configured in the current host environment (explicitly stubbed in `STUBS.md`).

@@ -64,7 +64,12 @@ export function createCase(payload: {
 
 export function postCaseAction(
   caseId: string,
-  payload: { action: "go" | "arrived" | "close" | "override"; hospital_id?: string | null; reason_code?: string | null }
+  payload: {
+    action: "go" | "arrived" | "close" | "override";
+    hospital_id?: string | null;
+    reason_code?: string | null;
+    idempotency_key?: string | null;
+  }
 ): Promise<{ case: CaseBundle["case"]; recommendation: Recommendation | null }> {
   return jsonFetch(`/api/cases/${encodeURIComponent(caseId)}/actions`, {
     method: "POST",

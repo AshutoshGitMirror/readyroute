@@ -64,6 +64,7 @@ class CaseActionRequest(BaseModel):
     action: Literal["go", "arrived", "close", "override"]
     hospital_id: str | None = None
     reason_code: str | None = None
+    idempotency_key: str | None = None
 
 
 class HospitalResponseRequest(BaseModel):
@@ -201,8 +202,10 @@ class ReadyRouteState:
         self.holds: list[Hold] = []
         self.family_tokens: dict[str, str] = {}
         self.case_tokens: dict[str, str] = {}
+        self.prealerts: dict[str, list[PreAlertPayload]] = {}
         self.hospital_acks: dict[str, dict[str, Any]] = {}
         self.audit_events: list[AuditEvent] = []
+        self.processed_idempotency_keys: dict[str, dict[str, Any]] = {}
         self.inactive_closure_ids: set[str] = set()
 
         self.dispatcher_ws: set[WebSocket] = set()
@@ -648,6 +651,8 @@ async def case_action(request: Request, case_id: str, body: CaseActionRequest) -
     prealert_target: str | None = None
     prealert_obj: PreAlertPayload | None = None
     with state.lock:
+        if body.idempotency_key and body.idempotency_key in state.processed_idempotency_keys:
+            return state.processed_idempotency_keys[body.idempotency_key]
         case = state.cases.get(case_id)
         if case is None:
             raise HTTPException(status_code=404, detail="Case not found")
@@ -684,6 +689,13 @@ async def case_action(request: Request, case_id: str, body: CaseActionRequest) -
             state.holds = [h for h in state.holds if h.case_id != case_id]
             state.add_audit("crew", "close", case_id, target_hosp or "")
 
+        result_payload = {
+            "case": case.model_dump(mode="json"),
+            "recommendation": rec.model_dump(mode="json") if rec else None,
+        }
+        if body.idempotency_key:
+            state.processed_idempotency_keys[body.idempotency_key] = result_payload
+
     await _broadcast_dispatcher(state, {"type": "case_updated", "case_id": case_id, "action": body.action})
     if prealert_target and prealert_obj:
         await _broadcast_hospital(
@@ -691,10 +703,7 @@ async def case_action(request: Request, case_id: str, body: CaseActionRequest) -
             prealert_target,
             {"type": "prealert", "prealert": prealert_obj.model_dump(mode="json")},
         )
-    return {
-        "case": case.model_dump(mode="json"),
-        "recommendation": rec.model_dump(mode="json") if rec else None,
-    }
+    return result_payload
 
 
 @_ROUTER.post("/api/cases/{case_id}/hospital-response")

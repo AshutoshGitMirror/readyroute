@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/DataSourcesPanel.tsx","./src/components/HospitalMap.tsx","./src/pages/DispatcherConsole.tsx","./src/pages/HospitalDashboard.tsx"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/DataSourcesPanel.tsx","./src/components/HospitalMap.tsx","./src/offline/db.ts","./src/pages/CrewPWA.tsx","./src/pages/DispatcherConsole.tsx","./src/pages/FamilyTracker.tsx","./src/pages/HospitalDashboard.tsx"],"version":"5.9.3"}
