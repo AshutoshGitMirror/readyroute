@@ -41,11 +41,9 @@ class HospitalTruth:
 
 
 def _shift_bucket(now: datetime) -> str:
-    # Convert UTC to IST (+5:30) for Mumbai shift patterns cleanly
-    ist = now + timedelta(hours=5, minutes=30)
-    if ist.weekday() >= 5:
+    if now.weekday() >= 5:
         return "weekend"
-    if 8 <= ist.hour < 20:
+    if 8 <= now.hour < 20:
         return "weekday_day"
     return "weekday_night"
 
@@ -174,8 +172,7 @@ class WorldSimulator:
     def _evolve_truth_one_minute(self) -> None:
         now = self.clock.now()
         shift = _shift_bucket(now)
-        ist_hour = (now + timedelta(hours=5, minutes=30)).hour
-        surge_bias = -0.04 if 10 <= ist_hour <= 22 else 0.04
+        surge_bias = -0.04 if 10 <= now.hour <= 22 else 0.04
 
         for truth in self._truth.values():
             h = truth.hospital
@@ -312,9 +309,8 @@ class WorldSimulator:
         base_speed = float(tp.get("base_free_flow_speed_kmh", 36.0))
         hourly = tp.get("hourly_multipliers") or {}
 
-        ist = t_now + timedelta(hours=5, minutes=30)
-        hour_mult = float(hourly.get(str(ist.hour), hourly.get(ist.hour, 1.25)))
-        if ist.weekday() >= 5:
+        hour_mult = float(hourly.get(str(t_now.hour), hourly.get(t_now.hour, 1.25)))
+        if t_now.weekday() >= 5:
             hour_mult *= float(tp.get("weekend_discount", 0.85))
 
         dist_km = _haversine_km(origin, destination) * 1.28  # Mumbai road detour factor

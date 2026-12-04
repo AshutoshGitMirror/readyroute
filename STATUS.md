@@ -48,10 +48,16 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Full API-level `A8` test runs in M5 after FastAPI endpoints are implemented (pure-engine `degraded=True` behavior verified via `test_rank_degraded_when_no_capable_hospital`).
 
 ## M4: Routing and ETA Layer
-- **State:** Not started
-- **Command:** `make routing-check && pytest tests/acceptance -k "A9 or A10"`
-- **Output:** Pending
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `make routing-check && .venv/bin/pytest -v tests/acceptance/test_acceptance.py -k "test_a9_ or test_a10_" && make sim-check && make audit`
+- **Output:**
+```text
+ROUTING_CHECK PASSED: samples=320, backend=estimated, MAE=8.24m, p90_coverage=80.9%, model_version=mumbai-traffic-0.1.
+2 passed, 19 deselected in 8.17s (test_a9_flood_closure, test_a10_time_of_day).
+SIM_CHECK PASSED: hospitals=36, TierA_median_age=2.0m (n=17), TierB_median_age=11.5m (n=16), TierC_unobserved=3, travel_dry=33.71m, travel_peak=51.27m, travel_monsoon=75.3m, determinism=OK, sqlite_store=OK.
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Local OSRM (`http://localhost:5000`) is not running on host without Docker, so router falls back cleanly to `estimated` geometry + Shapely closure avoidance + scikit-learn `ResidualETAModel` (explicitly disclosed in `BackendDisclosure.routing`).
 
 ## M5: API, Pre-Alert, Diversion, Privacy, Retention
 - **State:** Not started
