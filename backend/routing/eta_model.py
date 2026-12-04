@@ -8,6 +8,9 @@ import numpy as np
 from sklearn.linear_model import Ridge
 
 
+_MODEL_CACHE: dict[str, tuple[list[float], float, list[float], float]] = {}
+
+
 class ResidualETAModel:
     """
     Lightweight scikit-learn residual ETA & quantile spread model trained deterministically
@@ -18,9 +21,20 @@ class ResidualETAModel:
     def __init__(self, traffic_profile: dict[str, Any]) -> None:
         self.traffic_profile = traffic_profile
         self.version = str(traffic_profile.get("version", "mumbai-traffic-0.1"))
+        cache_key = f"{self.version}:{sorted((traffic_profile.get('hourly_multipliers') or {}).items())}"
+        cached = _MODEL_CACHE.get(cache_key)
+        if cached is not None:
+            self._res_coef, self._res_intercept, self._spread_coef, self._spread_intercept = cached
+            return
         self._p50_res_model = Ridge(alpha=1.0)
         self._spread_model = Ridge(alpha=1.0)
         self._fit_deterministic()
+        _MODEL_CACHE[cache_key] = (
+            self._res_coef,
+            self._res_intercept,
+            self._spread_coef,
+            self._spread_intercept,
+        )
 
     def _features(self, base_min: float, hour_float: float, is_weekend: float, monsoon: float, corr_mult: float) -> list[float]:
         angle = 2.0 * math.pi * (hour_float / 24.0)
@@ -58,6 +72,10 @@ class ResidualETAModel:
         X = np.asarray(X_rows, dtype=float)
         self._p50_res_model.fit(X, np.asarray(y_res, dtype=float))
         self._spread_model.fit(X, np.asarray(y_spread, dtype=float))
+        self._res_coef = [float(v) for v in self._p50_res_model.coef_]
+        self._res_intercept = float(self._p50_res_model.intercept_)
+        self._spread_coef = [float(v) for v in self._spread_model.coef_]
+        self._spread_intercept = float(self._spread_model.intercept_)
 
     def predict(
         self,
@@ -77,16 +95,13 @@ class ResidualETAModel:
         monsoon_mult = float(self.traffic_profile.get("monsoon_factor_default", 1.38)) if monsoon else 1.0
         analytical_p50 = base_min * hour_mult * corr_mult * monsoon_mult
 
-        feats = np.asarray(
-            [self._features(base_min, hour_f, is_wknd, 1.0 if monsoon else 0.0, corr_mult)],
-            dtype=float,
-        )
-        residual = float(self._p50_res_model.predict(feats)[0])
+        feats = self._features(base_min, hour_f, is_wknd, 1.0 if monsoon else 0.0, corr_mult)
+        residual = self._res_intercept + sum(c * f for c, f in zip(self._res_coef, feats))
         # Clamp residual smoothly so time-of-day monotonicity is always preserved
         residual_clamped = max(-0.08 * analytical_p50, min(0.15 * analytical_p50, residual))
         eta_p50 = max(1.5, analytical_p50 + max(0.0, residual_clamped))
 
-        ml_spread = max(1.0, float(self._spread_model.predict(feats)[0]))
+        ml_spread = max(1.0, self._spread_intercept + sum(c * f for c, f in zip(self._spread_coef, feats)))
         spread_scale = (0.12 + 0.14 * max(0.0, hour_mult - 0.88)) * (
             float(self.traffic_profile.get("monsoon_spread_factor", 1.55)) if monsoon else 1.0
         )

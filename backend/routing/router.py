@@ -54,6 +54,17 @@ class HybridRouter:
         else:
             self.allow_public_osrm = os.environ.get("ALLOW_PUBLIC_OSRM", "0") == "1"
         self._osrm_local_ok: bool | None = None
+        self._poly_cache: dict[tuple[str, int], tuple[Polygon, tuple[float, float, float, float]]] = {}
+        self._tt_cache: dict[tuple[Any, ...], float] = {}
+
+    def _get_poly(self, cz: ClosureZone) -> tuple[Polygon, tuple[float, float, float, float]]:
+        key = (cz.id, len(cz.polygon))
+        cached = self._poly_cache.get(key)
+        if cached is None:
+            poly = Polygon(cz.polygon)
+            cached = (poly, poly.bounds)
+            self._poly_cache[key] = cached
+        return cached
 
     def _try_osrm(
         self,
@@ -140,23 +151,24 @@ class HybridRouter:
                     best_geom = geom
         return best_geom
 
-    def route(
+    def _route_core(
         self,
         origin: LatLon,
         destination: LatLon,
         closures: list[ClosureZone],
         clock: Clock,
         monsoon: bool = False,
-    ) -> RouteResult:
+    ) -> tuple[float, float, float, list[list[float]], list[str], bool, RoutingBackendType]:
         now = clock.now()
-        active_closures: list[tuple[ClosureZone, Polygon]] = []
+        active_closures: list[tuple[ClosureZone, Polygon, tuple[float, float, float, float]]] = []
         for cz in closures:
             if cz.active_from is not None and now < cz.active_from:
                 continue
             if cz.active_until is not None and now > cz.active_until:
                 continue
             if len(cz.polygon) >= 3:
-                active_closures.append((cz, Polygon(cz.polygon)))
+                poly, bounds = self._get_poly(cz)
+                active_closures.append((cz, poly, bounds))
 
         osrm_hit = self._try_osrm(origin, destination)
         base_speed = float(self.traffic_profile.get("base_free_flow_speed_kmh", 36.0))
@@ -173,47 +185,73 @@ class HybridRouter:
         crosses_closure = False
         extra_closure_min = 0.0
 
-        route_line = LineString(geometry)
-        for cz, poly in active_closures:
-            if route_line.intersects(poly):
-                if cz.level == "closed":
-                    detour_geom = self._detour_around_polygon(origin, destination, poly)
-                    if detour_geom is not None:
-                        detour_line = LineString(detour_geom)
-                        # Verify detour doesn't hit other closed zones
-                        hits_other = any(
-                            detour_line.intersects(op) for oz, op in active_closures if oz.id != cz.id and oz.level == "closed"
-                        )
-                        if not hits_other:
-                            if backend_used != "estimated":
-                                wp = LatLon(lat=detour_geom[1][1], lon=detour_geom[1][0])
-                                osrm_detour = self._try_osrm(origin, destination, waypoint=wp)
-                                if osrm_detour is not None:
-                                    base_min, dist_km, geometry, backend_used = osrm_detour
-                                    route_line = LineString(geometry)
-                                    extra_closure_min += 1.5
-                                    continue
-                            geometry = detour_geom
-                            route_line = detour_line
-                            detour_km = _polyline_km(geometry) * 1.28
-                            dist_km = max(dist_km * 1.15, detour_km)
-                            base_min = max(base_min * 1.15, (dist_km / base_speed) * 60.0)
-                            extra_closure_min += 2.0
-                            continue
-                    # Could not detour cleanly -> mark crosses_closure + heavy penalty
-                    crosses_closure = True
-                    extra_closure_min += 14.0
-                    warnings.append(f"Route crosses active flood-risk zone: {cz.name or cz.id}")
-                else:
-                    crosses_closure = True
-                    extra_closure_min += 4.0
-                    warnings.append(f"Route crosses flood-risk zone: {cz.name or cz.id}")
+        if active_closures:
+            lons = [pt[0] for pt in geometry]
+            lats = [pt[1] for pt in geometry]
+            g_minx, g_maxx = min(lons), max(lons)
+            g_miny, g_maxy = min(lats), max(lats)
+            route_line: LineString | None = None
+
+            for cz, poly, (minx, miny, maxx, maxy) in active_closures:
+                if g_maxx < minx or g_minx > maxx or g_maxy < miny or g_miny > maxy:
+                    continue
+                if route_line is None:
+                    route_line = LineString(geometry)
+                if route_line.intersects(poly):
+                    if cz.level == "closed":
+                        detour_geom = self._detour_around_polygon(origin, destination, poly)
+                        if detour_geom is not None:
+                            detour_line = LineString(detour_geom)
+                            hits_other = any(
+                                detour_line.intersects(op)
+                                for oz, op, _ in active_closures
+                                if oz.id != cz.id and oz.level == "closed"
+                            )
+                            if not hits_other:
+                                if backend_used != "estimated":
+                                    wp = LatLon(lat=detour_geom[1][1], lon=detour_geom[1][0])
+                                    osrm_detour = self._try_osrm(origin, destination, waypoint=wp)
+                                    if osrm_detour is not None:
+                                        base_min, dist_km, geometry, backend_used = osrm_detour
+                                        route_line = LineString(geometry)
+                                        extra_closure_min += 1.5
+                                        continue
+                                geometry = detour_geom
+                                route_line = detour_line
+                                d_lons = [pt[0] for pt in geometry]
+                                d_lats = [pt[1] for pt in geometry]
+                                g_minx, g_maxx = min(d_lons), max(d_lons)
+                                g_miny, g_maxy = min(d_lats), max(d_lats)
+                                detour_km = _polyline_km(geometry) * 1.28
+                                dist_km = max(dist_km * 1.15, detour_km)
+                                base_min = max(base_min * 1.15, (dist_km / base_speed) * 60.0)
+                                extra_closure_min += 2.0
+                                continue
+                        crosses_closure = True
+                        extra_closure_min += 14.0
+                        warnings.append(f"Route crosses active flood-risk zone: {cz.name or cz.id}")
+                    else:
+                        crosses_closure = True
+                        extra_closure_min += 4.0
+                        warnings.append(f"Route crosses flood-risk zone: {cz.name or cz.id}")
 
         corr_mult = self._corridor_multiplier(origin, destination, monsoon)
         eta_p50, eta_p90 = self.eta_model.predict(base_min, now, monsoon=monsoon, corr_mult=corr_mult)
         eta_p50 = round(eta_p50 + extra_closure_min, 2)
         eta_p90 = round(eta_p90 + extra_closure_min * 1.25, 2)
+        return eta_p50, eta_p90, dist_km, geometry, warnings, crosses_closure, backend_used
 
+    def route(
+        self,
+        origin: LatLon,
+        destination: LatLon,
+        closures: list[ClosureZone],
+        clock: Clock,
+        monsoon: bool = False,
+    ) -> RouteResult:
+        eta_p50, eta_p90, dist_km, geometry, warnings, crosses_closure, backend_used = self._route_core(
+            origin, destination, closures, clock, monsoon=monsoon
+        )
         return RouteResult(
             eta_p50_min=eta_p50,
             eta_p90_min=eta_p90,
@@ -234,10 +272,23 @@ class HybridRouter:
         clock: Clock,
         monsoon: bool = False,
     ) -> float:
-        return self.route(
+        now = clock.now()
+        c_sig = tuple(
+            (c.id, c.level)
+            for c in closures
+            if (c.active_from is None or now >= c.active_from)
+            and (c.active_until is None or now <= c.active_until)
+        )
+        key = (h1.id, h2.id, now.hour, now.minute, now.weekday() >= 5, monsoon, c_sig)
+        cached = self._tt_cache.get(key)
+        if cached is not None:
+            return cached
+        eta_p50, *_ = self._route_core(
             LatLon(lat=h1.lat, lon=h1.lon),
             LatLon(lat=h2.lat, lon=h2.lon),
             closures,
             clock,
             monsoon=monsoon,
-        ).eta_p50_min
+        )
+        self._tt_cache[key] = eta_p50
+        return eta_p50

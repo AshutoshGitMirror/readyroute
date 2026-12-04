@@ -60,33 +60,56 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Local OSRM (`http://localhost:5000`) is not running on host without Docker, so router falls back cleanly to `estimated` geometry + Shapely closure avoidance + scikit-learn `ResidualETAModel` (explicitly disclosed in `BackendDisclosure.routing`).
 
 ## M5: API, Pre-Alert, Diversion, Privacy, Retention
-- **State:** Not started
-- **Command:** `pytest tests/acceptance -k "A6 or A11 or A12 or A14 or A15 or A18"`
-- **Output:** Pending
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `.venv/bin/pytest -v tests/acceptance/test_acceptance.py -k "not test_a13_ and not test_a16_ and not test_a17_" && make audit`
+- **Output:**
+```text
+collected 21 items / 3 deselected / 18 selected
+tests/acceptance/test_acceptance.py::test_a1_capability_beats_proximity PASSED [  5%]
+tests/acceptance/test_acceptance.py::test_a1b_worked_example PASSED      [ 11%]
+tests/acceptance/test_acceptance.py::test_a2_fresh_zero_rejects PASSED   [ 16%]
+tests/acceptance/test_acceptance.py::test_a3_unknown_is_not_zero PASSED  [ 22%]
+tests/acceptance/test_acceptance.py::test_a4_staleness_decay PASSED      [ 27%]
+tests/acceptance/test_acceptance.py::test_a4_staleness_decay_property PASSED [ 33%]
+tests/acceptance/test_acceptance.py::test_a5_determinism PASSED          [ 38%]
+tests/acceptance/test_acceptance.py::test_a6_diversion PASSED            [ 44%]
+tests/acceptance/test_acceptance.py::test_a7_soft_hold PASSED            [ 50%]
+tests/acceptance/test_acceptance.py::test_a8_no_capable_hospital PASSED  [ 55%]
+tests/acceptance/test_acceptance.py::test_a9_flood_closure PASSED        [ 61%]
+tests/acceptance/test_acceptance.py::test_a10_time_of_day PASSED         [ 66%]
+tests/acceptance/test_acceptance.py::test_a11_privacy_allowlist_and_fuzz PASSED [ 72%]
+tests/acceptance/test_acceptance.py::test_a12_access_control PASSED      [ 77%]
+tests/acceptance/test_acceptance.py::test_a14_never_blocking PASSED      [ 83%]
+tests/acceptance/test_acceptance.py::test_a15_override PASSED            [ 88%]
+tests/acceptance/test_acceptance.py::test_a18_retention_purge PASSED     [ 94%]
+tests/acceptance/test_acceptance.py::test_a19_reference_implementation PASSED [100%]
+================= 18 passed, 3 deselected, 1 warning in 17.24s =================
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Pre-alert SMS/WhatsApp delivery uses `ConsoleSMSWhatsAppStubNotifier` (`STUBS.md`); OSRM local binary unavailable so `HybridRouter` falls back to `estimated` geometry + Shapely detours + `ResidualETAModel`.
 
 ## M6: Hospital Dashboard and Dispatcher Console
-- **State:** Not started
+- **State:** In progress
 - **Command:** `npx playwright test tests/e2e/hospital_dispatcher.spec.ts`
-- **Output:** Pending
+- **Output:** Pending M6 implementation
 - **Known issues:** None yet
 
 ## M7: Crew PWA (Offline) and Family Tracker
 - **State:** Not started
 - **Command:** `pytest tests/acceptance -k "A13 or A15 or A16"`
-- **Output:** Pending
+- **Output:** Pending M7
 - **Known issues:** None yet
 
 ## M8: Scenario Runner, Baselines, Sensitivity
 - **State:** Not started
 - **Command:** `make scenarios`
-- **Output:** Pending
+- **Output:** Pending M8
 - **Known issues:** None yet
 
 ## M9: Docs, Tinyville City Pack, Final Audit
 - **State:** Not started
 - **Command:** `pytest tests/acceptance -k "A17" && make audit`
-- **Output:** Pending
+- **Output:** Pending M9
 - **Known issues:** None yet
 
 ---
@@ -95,5 +118,5 @@ AUDIT PASSED (0 issues).
 None.
 
 ## What does not work
-- Project is at initial scaffold; no application runtime components are implemented yet.
-- Docker / PostGIS / local OSRM server binaries are not installed in the current host environment.
+- Frontend PWA (`web/`), evaluation runner (`eval/`), `tinyville` city pack, and final docs (`M6`–`M9`) are not implemented yet.
+- Docker / PostGIS / local OSRM server binaries and SMS/WhatsApp provider credentials are not configured in the current host environment (explicitly stubbed in `STUBS.md`).
