@@ -1,0 +1,17 @@
+# ReadyRoute Observation Time-To-Live (TTL) Configuration (minutes)
+# NOTE: All TTLs are placeholder assumptions [Assumption].
+version: "0.1.0"
+
+ttl_minutes:
+  icu_beds_free: 10
+  ventilators_free: 10
+  ed_beds_free: 10
+  ct_available: 15
+  cath_lab_ready: 15
+  trauma_team_on_duty: 30
+  specialists_on_duty: 30
+  blood: 60
+  crew_report: 20
+
+# Observations older than stale_cutoff_multiplier * TTL have weight w_r = 0
+stale_cutoff_multiplier: 3.0

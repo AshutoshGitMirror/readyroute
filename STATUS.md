@@ -1,0 +1,78 @@
+# ReadyRoute Milestone Status
+
+## M0: Scaffold, Governance, Frozen Acceptance Tests
+- **State:** Done and verified
+- **Command:** `make test; make verify-frozen && make audit`
+- **Output:**
+```text
+tests/acceptance/test_acceptance.py: 21 failed (all failing on NotImplementedError / HTTP 501 / missing M6-M7 web/dist)
+.venv/bin/python scripts/verify_frozen.py
+OK   tests/acceptance/reference_scorer.py (253779a1b415...)
+OK   tests/acceptance/test_acceptance.py (fc7214bd1254...)
+All 2 frozen acceptance test files verified.
+.venv/bin/python scripts/audit.py -> AUDIT PASSED (0 issues).
+```
+- **Known issues:** Docker is not installed on this host; `docker-compose.yml` is provided for standard container environments while local execution uses SQLite+Shapely and in-process store fallbacks (recorded in `STUBS.md`).
+
+## M1: Mumbai City Pack
+- **State:** Not started
+- **Command:** `make seed`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M2: Simulator and Readiness Store
+- **State:** Not started
+- **Command:** `make sim-check`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M3: Matching Engine
+- **State:** Not started
+- **Command:** `pytest tests/acceptance -k "A1 or A1b or A2 or A3 or A4 or A5 or A7 or A8 or A19"`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M4: Routing and ETA Layer
+- **State:** Not started
+- **Command:** `make routing-check && pytest tests/acceptance -k "A9 or A10"`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M5: API, Pre-Alert, Diversion, Privacy, Retention
+- **State:** Not started
+- **Command:** `pytest tests/acceptance -k "A6 or A11 or A12 or A14 or A15 or A18"`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M6: Hospital Dashboard and Dispatcher Console
+- **State:** Not started
+- **Command:** `npx playwright test tests/e2e/hospital_dispatcher.spec.ts`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M7: Crew PWA (Offline) and Family Tracker
+- **State:** Not started
+- **Command:** `pytest tests/acceptance -k "A13 or A15 or A16"`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M8: Scenario Runner, Baselines, Sensitivity
+- **State:** Not started
+- **Command:** `make scenarios`
+- **Output:** Pending
+- **Known issues:** None yet
+
+## M9: Docs, Tinyville City Pack, Final Audit
+- **State:** Not started
+- **Command:** `pytest tests/acceptance -k "A17" && make audit`
+- **Output:** Pending
+- **Known issues:** None yet
+
+---
+
+## Disputed tests
+None.
+
+## What does not work
+- Project is at initial scaffold; no application runtime components are implemented yet.
+- Docker / PostGIS / local OSRM server binaries are not installed in the current host environment.

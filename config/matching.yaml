@@ -1,0 +1,67 @@
+# ReadyRoute Matching Engine Configuration
+# NOTE: All numeric constants below are placeholder assumptions requiring [CLINICIAN REVIEW].
+version: "0.1.0"
+
+# Discovery and handover delay (minutes) if an ambulance arrives at a non-ready hospital [Assumption]
+discovery_handover_delay_min: 10.0
+
+# Fallback redirect travel time (minutes) when no second capable hospital exists [Assumption]
+no_alternative_penalty_min: 30.0
+
+# Weight on (ETA_p90 - ETA_p50) uncertainty spread [Assumption]
+kappa_default: 0.5
+kappa_by_condition:
+  cardiac_arrest: 0.75
+  stroke: 0.75
+  heart_attack: 0.65
+  major_trauma: 0.6
+  pregnancy_childbirth: 0.6
+  other_critical: 0.5
+
+# Weight of soft resources in P_ready = prod(p_hard) * (1 - lambda * (1 - mean(p_soft))) [Assumption]
+lambda_soft: 0.15
+
+# Implied observation probabilities [Assumption]
+p_obs:
+  count_ge_2: 0.95
+  count_eq_1: 0.75
+  count_eq_0: 0.02
+  bool_true: 0.95
+  bool_false: 0.02
+  blood_ok: 0.95
+  blood_low: 0.75
+  blood_out: 0.02
+  crew_report_unavailable: 0.05
+
+# Soft hold duration (minutes) when crew taps Go [Assumption]
+hold_duration_min: 20
+
+# En-route re-ranking switch threshold [Assumption]
+rerank_min_improvement_min: 4.0
+rerank_min_improvement_pct: 0.15
+
+# Routing assumptions [Assumption]
+routing:
+  circuity_factor: 1.4
+  estimated_base_speed_kmh: 30.0
+  ambulance_factor: 0.85
+  closure_closed_penalty_min: 30.0
+  closure_risk_penalty_min: 10.0
+  monsoon_multiplier_boost: 1.25
+  monsoon_spread_boost: 1.35
+  nearest_ed_max_km: 15.0
+
+# Retention window after case close (hours) [Assumption]
+retention_hours: 24
+
+# Family token expiry after case close (hours) [Assumption]
+family_token_expiry_hours: 2
+
+# Pre-alert cadence & throttling (seconds) [Assumption]
+prealert:
+  eta_change_threshold_min: 2.0
+  heartbeat_interval_sec: 60
+  arriving_eta_threshold_min: 5.0
+  throttle_sec: 10
+  delivery_timeout_sec: 20
+  ack_timeout_sec: 60
