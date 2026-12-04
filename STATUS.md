@@ -89,15 +89,26 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Pre-alert SMS/WhatsApp delivery uses `ConsoleSMSWhatsAppStubNotifier` (`STUBS.md`); OSRM local binary unavailable so `HybridRouter` falls back to `estimated` geometry + Shapely detours + `ResidualETAModel`.
 
 ## M6: Hospital Dashboard and Dispatcher Console
-- **State:** In progress
-- **Command:** `npx playwright test tests/e2e/hospital_dispatcher.spec.ts`
-- **Output:** Pending M6 implementation
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `TMPDIR=/tmp ./web/node_modules/.bin/playwright test tests/e2e/hospital_dispatcher.spec.ts && make audit`
+- **Output:**
+```text
+Running 1 test using 1 worker
+
+[WebServer] INFO:     127.0.0.1:38184 - "WebSocket /ws/dispatcher" [accepted]
+[WebServer] INFO:     127.0.0.1:37674 - "WebSocket /ws/hospital/MUM_001" [accepted]
+[WebServer] INFO:     127.0.0.1:37682 - "WebSocket /ws/hospital/MUM_003" [accepted]
+  ✓  1 tests/e2e/hospital_dispatcher.spec.ts:3:1 › M6: Hospital Dashboard readiness + pre-alert + diversion and Dispatcher Console map + monsoon + closure + override (11.3s)
+
+  1 passed (23.6s)
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Requires `TMPDIR=/tmp` when running Chromium inside sandboxes with long default `$TMPDIR` paths (Unix socket length limit); MapLibre uses OSM raster tiles when online and falls back gracefully without crashing when offline.
 
 ## M7: Crew PWA (Offline) and Family Tracker
-- **State:** Not started
-- **Command:** `pytest tests/acceptance -k "A13 or A15 or A16"`
-- **Output:** Pending M7
+- **State:** In progress
+- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v tests/acceptance/test_acceptance.py -k "test_a13_ or test_a15_ or test_a16_" && make audit`
+- **Output:** Pending M7 implementation
 - **Known issues:** None yet
 
 ## M8: Scenario Runner, Baselines, Sensitivity
@@ -118,5 +129,5 @@ AUDIT PASSED (0 issues).
 None.
 
 ## What does not work
-- Frontend PWA (`web/`), evaluation runner (`eval/`), `tinyville` city pack, and final docs (`M6`–`M9`) are not implemented yet.
+- Crew PWA (`/crew` 3-tap intake + offline Service Worker + IndexedDB queue), Family Tracker (`/family/{token}`), evaluation runner (`eval/`), `tinyville` city pack, and final docs (`M7`–`M9`) are not implemented yet.
 - Docker / PostGIS / local OSRM server binaries and SMS/WhatsApp provider credentials are not configured in the current host environment (explicitly stubbed in `STUBS.md`).

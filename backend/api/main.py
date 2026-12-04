@@ -100,7 +100,7 @@ class ClosureCreateRequest(BaseModel):
     id: str | None = None
     name: str
     polygon: list[list[float]]
-    kind: Literal["flood", "road", "event"] = "flood"
+    kind: Literal["flood", "accident", "event"] = "flood"
     level: Literal["closed", "risk"] = "closed"
 
 

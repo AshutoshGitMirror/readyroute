@@ -12,3 +12,5 @@ eval/results/
 *.egg-info/
 dist/
 build/
+test-results/
+playwright-report/

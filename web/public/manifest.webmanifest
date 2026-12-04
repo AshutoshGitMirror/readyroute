@@ -1,0 +1,10 @@
+{
+  "name": "ReadyRoute",
+  "short_name": "ReadyRoute",
+  "description": "Mumbai golden-hour hospital routing & pre-alert prototype (Simulated Data)",
+  "start_url": "/crew",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": []
+}
