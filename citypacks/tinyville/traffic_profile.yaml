@@ -1,0 +1,42 @@
+# Simulated Tinyville arterial traffic speed multipliers.
+# Provenance: simulated.
+version: "tinyville-traffic-0.1"
+base_free_flow_speed_kmh: 42.0
+monsoon_factor_default: 1.32
+monsoon_spread_factor: 1.45
+
+hourly_multipliers:
+  "0": 0.90
+  "1": 0.88
+  "2": 0.88
+  "3": 0.88
+  "4": 0.90
+  "5": 0.95
+  "6": 1.04
+  "7": 1.18
+  "8": 1.35
+  "9": 1.50
+  "10": 1.55
+  "11": 1.45
+  "12": 1.36
+  "13": 1.34
+  "14": 1.32
+  "15": 1.35
+  "16": 1.42
+  "17": 1.52
+  "18": 1.65
+  "19": 1.68
+  "20": 1.50
+  "21": 1.34
+  "22": 1.15
+  "23": 0.98
+
+weekend_discount: 0.85
+
+corridors:
+  - id: central_ring
+    name: Tinyville Central Ring Road
+    bbox: [79.070, 21.135, 79.105, 21.165]
+    peak_multiplier: 1.22
+    monsoon_multiplier: 1.30
+    spread_factor: 0.25

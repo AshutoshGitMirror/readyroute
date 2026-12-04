@@ -1,0 +1,7 @@
+id,name,lat,lon,ownership,tier,capabilities,feed_type,provenance_name_coords,provenance_capabilities,source_ref
+TINY_001,Tinyville Civic Medical Center,21.1458,79.0882,public_bmc,tertiary,blood_bank|cardiology|cath_lab|ct_24x7|ed_24x7|icu|obstetrics|stroke_unit|trauma_l1|ventilation,automated,simulated,simulated,synthetic:tinyville/TINY_001
+TINY_002,Tinyville St. Luke Stroke & Heart Institute,21.1620,79.1040,trust,tertiary,blood_bank|cardiology|cath_lab|ct_24x7|ed_24x7|icu|stroke_unit|trauma_l2|ventilation,automated,simulated,simulated,synthetic:tinyville/TINY_002
+TINY_003,Tinyville East General Hospital,21.1325,79.1180,public_other,secondary,blood_bank|cardiology|ct_24x7|ed_24x7|icu|obstetrics|trauma_l2|ventilation,manual,simulated,simulated,synthetic:tinyville/TINY_003
+TINY_004,Tinyville Maternity & Trauma Clinic,21.1540,79.0650,private,secondary,blood_bank|ed_24x7|icu|obstetrics|trauma_l2|ventilation,manual,simulated,simulated,synthetic:tinyville/TINY_004
+TINY_005,Tinyville North Primary Care ED,21.1780,79.0810,public_other,primary,ed_24x7|obstetrics,none,simulated,simulated,synthetic:tinyville/TINY_005
+TINY_006,Tinyville Lakeside Apex Hospital,21.1240,79.0760,private,tertiary,blood_bank|cardiology|cath_lab|ct_24x7|ed_24x7|icu|obstetrics|stroke_unit|trauma_l1|ventilation,automated,simulated,simulated,synthetic:tinyville/TINY_006

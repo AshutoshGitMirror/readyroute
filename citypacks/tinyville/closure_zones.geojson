@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TINY_FZ_UNDERPASS",
+        "name": "Tinyville Railway Underpass",
+        "kind": "flood",
+        "level": "risk",
+        "source_ref": "synthetic:tinyville/closure_underpass"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [79.082, 21.148],
+            [79.092, 21.148],
+            [79.092, 21.156],
+            [79.082, 21.156],
+            [79.082, 21.148]
+          ]
+        ]
+      }
+    }
+  ]
+}

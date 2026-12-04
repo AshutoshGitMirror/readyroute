@@ -1,0 +1,125 @@
+# Simulated Tinyville historical availability priors by tier and shift.
+# Provenance: simulated.
+priors:
+  tertiary:
+    weekday_day:
+      icu_beds_free: 0.60
+      ventilators_free: 0.65
+      ed_beds_free: 0.72
+      ct_available: 0.90
+      cath_lab_ready: 0.85
+      trauma_team_on_duty: 0.90
+      blood: 0.90
+      cardiology: 0.90
+      neurology: 0.85
+      neurosurgery: 0.82
+      obstetrics: 0.86
+      ortho: 0.85
+    weekday_night:
+      icu_beds_free: 0.48
+      ventilators_free: 0.52
+      ed_beds_free: 0.60
+      ct_available: 0.82
+      cath_lab_ready: 0.72
+      trauma_team_on_duty: 0.78
+      blood: 0.85
+      cardiology: 0.72
+      neurology: 0.65
+      neurosurgery: 0.62
+      obstetrics: 0.75
+      ortho: 0.70
+    weekend:
+      icu_beds_free: 0.52
+      ventilators_free: 0.56
+      ed_beds_free: 0.64
+      ct_available: 0.84
+      cath_lab_ready: 0.75
+      trauma_team_on_duty: 0.82
+      blood: 0.86
+      cardiology: 0.76
+      neurology: 0.68
+      neurosurgery: 0.65
+      obstetrics: 0.78
+      ortho: 0.72
+
+  secondary:
+    weekday_day:
+      icu_beds_free: 0.44
+      ventilators_free: 0.48
+      ed_beds_free: 0.64
+      ct_available: 0.70
+      cath_lab_ready: 0.55
+      trauma_team_on_duty: 0.68
+      blood: 0.76
+      cardiology: 0.60
+      neurology: 0.45
+      neurosurgery: 0.38
+      obstetrics: 0.72
+      ortho: 0.65
+    weekday_night:
+      icu_beds_free: 0.34
+      ventilators_free: 0.38
+      ed_beds_free: 0.52
+      ct_available: 0.58
+      cath_lab_ready: 0.40
+      trauma_team_on_duty: 0.52
+      blood: 0.70
+      cardiology: 0.42
+      neurology: 0.28
+      neurosurgery: 0.22
+      obstetrics: 0.58
+      ortho: 0.48
+    weekend:
+      icu_beds_free: 0.38
+      ventilators_free: 0.40
+      ed_beds_free: 0.56
+      ct_available: 0.62
+      cath_lab_ready: 0.44
+      trauma_team_on_duty: 0.56
+      blood: 0.72
+      cardiology: 0.46
+      neurology: 0.32
+      neurosurgery: 0.26
+      obstetrics: 0.62
+      ortho: 0.52
+
+  primary:
+    weekday_day:
+      icu_beds_free: 0.22
+      ventilators_free: 0.25
+      ed_beds_free: 0.58
+      ct_available: 0.35
+      cath_lab_ready: 0.20
+      trauma_team_on_duty: 0.35
+      blood: 0.50
+      cardiology: 0.25
+      neurology: 0.15
+      neurosurgery: 0.10
+      obstetrics: 0.52
+      ortho: 0.35
+    weekday_night:
+      icu_beds_free: 0.18
+      ventilators_free: 0.20
+      ed_beds_free: 0.45
+      ct_available: 0.25
+      cath_lab_ready: 0.12
+      trauma_team_on_duty: 0.22
+      blood: 0.42
+      cardiology: 0.15
+      neurology: 0.10
+      neurosurgery: 0.08
+      obstetrics: 0.40
+      ortho: 0.24
+    weekend:
+      icu_beds_free: 0.20
+      ventilators_free: 0.22
+      ed_beds_free: 0.48
+      ct_available: 0.28
+      cath_lab_ready: 0.15
+      trauma_team_on_duty: 0.26
+      blood: 0.45
+      cardiology: 0.18
+      neurology: 0.12
+      neurosurgery: 0.09
+      obstetrics: 0.44
+      ortho: 0.28

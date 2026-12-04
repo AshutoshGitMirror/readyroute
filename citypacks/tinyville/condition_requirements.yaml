@@ -1,0 +1,65 @@
+# Condition requirements for Tinyville city pack (identical schema to Mumbai)
+conditions:
+  stroke:
+    hard_capabilities:
+      - ed_24x7
+      - ct_24x7
+      - stroke_unit
+    hard_resources:
+      - ct_available
+    soft_resources:
+      - neurology
+      - icu_beds_free
+
+  heart_attack:
+    hard_capabilities:
+      - ed_24x7
+      - cath_lab
+      - cardiology
+    hard_resources:
+      - cath_lab_ready
+    soft_resources:
+      - cardiology
+      - icu_beds_free
+
+  major_trauma:
+    hard_capabilities:
+      - ed_24x7
+      - [trauma_l1, trauma_l2]
+      - ct_24x7
+      - blood_bank
+    hard_resources:
+      - trauma_team_on_duty
+      - blood
+    soft_resources:
+      - [neurosurgery, ortho]
+      - icu_beds_free
+
+  pregnancy_childbirth:
+    hard_capabilities:
+      - ed_24x7
+      - obstetrics
+      - blood_bank
+    hard_resources:
+      - obstetrics
+      - blood
+    soft_resources: []
+
+  cardiac_arrest:
+    hard_capabilities:
+      - ed_24x7
+      - icu
+      - ventilation
+    hard_resources:
+      - [ventilators_free, icu_beds_free]
+    soft_resources:
+      - ed_beds_free
+
+  other_critical:
+    hard_capabilities:
+      - ed_24x7
+      - icu
+    hard_resources:
+      - icu_beds_free
+    soft_resources:
+      - ed_beds_free

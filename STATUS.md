@@ -150,10 +150,27 @@ AUDIT PASSED (0 issues).
 - **Known issues:** Simulated results from seeded synthetic data; not evidence of real-world impact. Under low simulated bed-saturation conditions, ReadyRoute halves mismatch rate vs static capability matching (`B1`: `1.35%` -> `0.70%`) at a `+0.65m` mean TTC conservatism cost (`17.17m` vs `16.52m`).
 
 ## M9: Docs, Tinyville City Pack, Final Audit
-- **State:** In progress
-- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v && make verify-frozen && make audit`
-- **Output:** Pending M9
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `TMPDIR=/tmp .venv/bin/pytest -v && TMPDIR=/tmp ./web/node_modules/.bin/playwright test tests/e2e/hospital_dispatcher.spec.ts tests/e2e/crew_family.spec.ts && make verify-frozen && make audit`
+- **Output:**
+```text
+tests/acceptance/test_acceptance.py::test_a1_capability_beats_proximity PASSED [  4%]
+...
+tests/acceptance/test_acceptance.py::test_a17_city_pack_swap PASSED      [ 86%]
+tests/acceptance/test_acceptance.py::test_a18_retention_purge PASSED     [ 90%]
+tests/acceptance/test_acceptance.py::test_a19_reference_implementation PASSED [ 95%]
+tests/extra/test_matching_unit.py::test_rank_degraded_when_no_capable_hospital PASSED [100%]
+======================== 22 passed, 1 warning in 40.39s ========================
+
+Running 2 tests using 2 workers
+  ✓  1 tests/e2e/crew_family.spec.ts:3:1 (7.2s)
+  ✓  2 tests/e2e/hospital_dispatcher.spec.ts:3:1 (13.8s)
+  2 passed (26.3s)
+
+All 2 frozen acceptance test files verified.
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Requires `TMPDIR=/tmp` when running Chromium inside sandboxes with >108-byte `$TMPDIR` paths; local `make demo` runs SQLite + Shapely fallback via `scripts/run_local_demo.py` when Docker/OSRM are absent.
 
 ---
 
@@ -161,5 +178,7 @@ AUDIT PASSED (0 issues).
 None.
 
 ## What does not work
-- `tinyville` second city pack and final `docs/` (`M9`) are not implemented yet.
-- Docker / PostGIS / local OSRM server binaries and SMS/WhatsApp provider credentials are not configured in the current host environment (explicitly stubbed in `STUBS.md`).
+- **Local OSRM / Docker / PostGIS containers:** Docker and local OSRM binaries are not installed in this host environment; `HybridRouter` falls back to `estimated` (`1.4x` circuity + Shapely flood-zone avoidance + `ResidualETAModel`), and storage uses SQLite/in-memory (`STUBS.md`).
+- **Live SMS / WhatsApp gateways & real hospital telemetry:** `ConsoleSMSWhatsAppStubNotifier` logs pre-alerts locally; hospital capabilities, readiness feeds, traffic profiles, and `tinyville` hospitals are synthetic (`provenance = simulated`).
+- **Clinical sign-off:** Condition rules (`condition_requirements.yaml`) and TTL/handover assumptions (`DECISIONS.md`) await `[CLINICIAN REVIEW]`.
+- **Browser geolocation in headless test environments:** Denied/unavailable GPS falls back after 350ms to Dadar, Mumbai (`19.0176, 72.8562`) with an explicit UI indicator.
