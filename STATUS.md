@@ -38,10 +38,14 @@ AUDIT PASSED (0 issues).
 - **Known issues:** None
 
 ## M3: Matching Engine
-- **State:** Not started
-- **Command:** `pytest tests/acceptance -k "A1 or A1b or A2 or A3 or A4 or A5 or A7 or A8 or A19"`
-- **Output:** Pending
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `.venv/bin/pytest -v tests/extra/test_matching_unit.py tests/acceptance/test_acceptance.py -k "degraded or test_a1_ or test_a1b_ or test_a2_ or test_a3_ or test_a4_ or test_a5_ or test_a7_ or test_a19_" && make audit`
+- **Output:**
+```text
+10 passed, 12 deselected in 6.49s (test_rank_degraded_when_no_capable_hospital, A1, A1b, A2, A3, A4, A4_property, A5, A7, A19).
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** Full API-level `A8` test runs in M5 after FastAPI endpoints are implemented (pure-engine `degraded=True` behavior verified via `test_rank_degraded_when_no_capable_hospital`).
 
 ## M4: Routing and ETA Layer
 - **State:** Not started
