@@ -27,10 +27,15 @@ AUDIT PASSED (0 issues).
 - **Known issues:** None (36 real Mumbai hospital names/coords from OSM Overpass; capabilities/tiers/ownership/feed_type are rule-based simulated per `SOURCES.md`).
 
 ## M2: Simulator and Readiness Store
-- **State:** Not started
-- **Command:** `make sim-check`
-- **Output:** Pending
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `make sim-check && make audit`
+- **Output:**
+```text
+.venv/bin/python scripts/sim_check.py
+SIM_CHECK PASSED: hospitals=36, TierA_median_age=2.0m (n=17), TierB_median_age=11.5m (n=16), TierC_unobserved=3, travel_dry=55.55m, travel_peak=65.87m, travel_monsoon=96.74m, determinism=OK, sqlite_store=OK.
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** None
 
 ## M3: Matching Engine
 - **State:** Not started
