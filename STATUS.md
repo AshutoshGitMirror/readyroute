@@ -15,10 +15,16 @@ All 2 frozen acceptance test files verified.
 - **Known issues:** Docker is not installed on this host; `docker-compose.yml` is provided for standard container environments while local execution uses SQLite+Shapely and in-process store fallbacks (recorded in `STUBS.md`).
 
 ## M1: Mumbai City Pack
-- **State:** Not started
-- **Command:** `make seed`
-- **Output:** Pending
-- **Known issues:** None yet
+- **State:** Done and verified
+- **Command:** `make seed && make audit`
+- **Output:**
+```text
+Overpass (https://maps.mail.ru/osm/tools/overpass/api/interpreter) returned 1087 raw elements (HTTP 200).
+Wrote 36 hospitals to citypacks/mumbai/hospitals.csv and documented provenance in citypacks/mumbai/SOURCES.md.
+OK: All checked models and seeded hospital rows have provenance and source_ref.
+AUDIT PASSED (0 issues).
+```
+- **Known issues:** None (36 real Mumbai hospital names/coords from OSM Overpass; capabilities/tiers/ownership/feed_type are rule-based simulated per `SOURCES.md`).
 
 ## M2: Simulator and Readiness Store
 - **State:** Not started

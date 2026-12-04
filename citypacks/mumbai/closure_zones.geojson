@@ -1,0 +1,93 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MUM_FZ_HINDMATA",
+        "name": "Hindmata Flyover & Dadar TT Junction",
+        "kind": "flood",
+        "level": "risk",
+        "source_ref": "BMC chronic waterlogging hotspot (demo default warning)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.8425, 19.0060],
+            [72.8495, 19.0060],
+            [72.8495, 19.0125],
+            [72.8425, 19.0125],
+            [72.8425, 19.0060]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MUM_FZ_SION_GANDHI",
+        "name": "Sion King's Circle / Gandhi Market",
+        "kind": "flood",
+        "level": "risk",
+        "source_ref": "BMC chronic waterlogging hotspot (demo default warning)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.8555, 19.0290],
+            [72.8630, 19.0290],
+            [72.8630, 19.0360],
+            [72.8555, 19.0360],
+            [72.8555, 19.0290]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MUM_FZ_MILAN_SUBWAY",
+        "name": "Milan Subway (Santacruz West)",
+        "kind": "flood",
+        "level": "risk",
+        "source_ref": "BMC chronic waterlogging hotspot (demo default warning)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.8380, 19.0850],
+            [72.8455, 19.0850],
+            [72.8455, 19.0910],
+            [72.8380, 19.0910],
+            [72.8380, 19.0850]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MUM_FZ_ANDHERI_SUBWAY",
+        "name": "Andheri Subway",
+        "kind": "flood",
+        "level": "risk",
+        "source_ref": "BMC chronic waterlogging hotspot (demo default warning)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.8415, 19.1135],
+            [72.8485, 19.1135],
+            [72.8485, 19.1195],
+            [72.8415, 19.1195],
+            [72.8415, 19.1135]
+          ]
+        ]
+      }
+    }
+  ]
+}
