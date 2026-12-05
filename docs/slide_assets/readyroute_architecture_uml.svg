@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420">
+  <defs>
+    <style>
+      .bg { fill: #141414; }
+      .lane { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 13px; font-weight: 700; fill: #9a7b2c; letter-spacing: 1.4px; }
+      .card { fill: #1b1b1b; stroke: #383838; stroke-width: 1.75; rx: 6; }
+      .card-core { fill: #191b20; stroke: #a88324; stroke-width: 2; rx: 6; }
+      .card-sub { fill: #20232a; stroke: #404654; stroke-width: 1.5; rx: 5; }
+      .card-priv { fill: #151e19; stroke: #2f734c; stroke-width: 1.75; rx: 6; }
+      .t-white { font-family: 'Lato', 'Liberation Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .t-gold { font-family: 'Lato', 'Liberation Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #e6c25b; }
+      .t-blue { font-family: 'Lato', 'Liberation Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #38bdf8; }
+      .t-green { font-family: 'Lato', 'Liberation Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #4ade80; }
+      .sub { font-family: 'Lato', 'Liberation Sans', sans-serif; font-size: 15px; fill: #cbd5e1; }
+      .edge-lbl { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 12.5px; fill: #cbd5e1; }
+      .edge-gold { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 12.5px; fill: #e6c25b; }
+      .edge-green { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 12.5px; fill: #4ade80; }
+      .arr { fill: none; stroke: #94a3b8; stroke-width: 2; }
+      .arr-gold { fill: none; stroke: #e6c25b; stroke-width: 2.2; }
+      .arr-blue { fill: none; stroke: #38bdf8; stroke-width: 2; }
+      .arr-green { fill: none; stroke: #4ade80; stroke-width: 2; }
+    </style>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="m-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e6c25b"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="420" class="bg"/>
+
+  <!-- Column headers -->
+  <text x="32" y="34" class="lane">1. INPUTS</text>
+  <text x="414" y="34" class="lane">2. DECISION CORE (FASTAPI)</text>
+  <text x="898" y="34" class="lane">3. DATA &amp; PRIVACY</text>
+  <text x="1294" y="34" class="lane">4. LIVE OUTPUTS</text>
+
+  <!-- TIER 1: INPUTS -->
+  <rect x="32" y="58" width="286" height="148" class="card"/>
+  <text x="56" y="108" class="t-gold">Crew PWA</text>
+  <text x="56" y="142" class="sub">3-Tap Emergency Intake</text>
+  <text x="56" y="168" class="sub">Offline Queue &amp; Overrides</text>
+
+  <rect x="32" y="236" width="286" height="148" class="card"/>
+  <text x="56" y="286" class="t-white">Ops Consoles</text>
+  <text x="56" y="320" class="sub">Monsoon Flood Closures</text>
+  <text x="56" y="346" class="sub">10s Hospital Bed Steppers</text>
+
+  <!-- TIER 2: CORE -->
+  <rect x="414" y="58" width="388" height="326" class="card-core"/>
+
+  <rect x="438" y="80" width="340" height="132" class="card-sub"/>
+  <text x="462" y="124" class="t-gold">Readiness Matcher</text>
+  <text x="462" y="156" class="sub">Capability Gates · TTL Decay</text>
+  <text x="462" y="182" class="sub">Soft Holds · Expected TTC Ranker</text>
+
+  <rect x="438" y="230" width="340" height="132" class="card-sub"/>
+  <text x="462" y="274" class="t-white">Flood &amp; Traffic Router</text>
+  <text x="462" y="306" class="sub">OSRM / Shapely Flood Detours</text>
+  <text x="462" y="332" class="sub">Ridge ML Residual ETA (P50 / P90)</text>
+
+  <!-- TIER 3: DATA & PRIVACY -->
+  <rect x="898" y="58" width="300" height="148" class="card"/>
+  <text x="922" y="108" class="t-white">City Pack &amp; Store</text>
+  <text x="922" y="142" class="sub">36 OSM Mumbai Hospitals</text>
+  <text x="922" y="168" class="sub">PostGIS / SQLite + Redis</text>
+
+  <rect x="898" y="236" width="300" height="148" class="card-priv"/>
+  <text x="922" y="286" class="t-green">DPDP Privacy Gate</text>
+  <text x="922" y="320" class="sub">Strict 11-Field Allowlist</text>
+  <text x="922" y="346" class="sub">Zero PII · 24h Auto-Purge</text>
+
+  <!-- TIER 4: OUTPUTS -->
+  <rect x="1294" y="58" width="274" height="148" class="card"/>
+  <text x="1318" y="108" class="t-blue">Hospital Pre-Alert</text>
+  <text x="1318" y="142" class="sub">Prep Checklist (WebSocket)</text>
+  <text x="1318" y="168" class="sub">&lt;2s Auto-Diversion Rerank</text>
+
+  <rect x="1294" y="236" width="274" height="148" class="card-priv"/>
+  <text x="1318" y="286" class="t-green">Dispatch &amp; Family</text>
+  <text x="1318" y="320" class="sub">Live Mumbai Map Console</text>
+  <text x="1318" y="346" class="sub">3-Field Family Status Link</text>
+
+  <!-- ARROWS: 1 -> 2 -->
+  <path d="M 318 132 L 414 132" class="arr-gold" marker-end="url(#m-gold)"/>
+  <text x="332" y="120" class="edge-gold">REST</text>
+
+  <path d="M 318 310 L 414 310" class="arr" marker-end="url(#m-slate)"/>
+  <text x="328" y="298" class="edge-lbl">State</text>
+
+  <!-- ARROWS: 2 <-> 3 -->
+  <path d="M 802 132 L 898 132" class="arr" marker-start="url(#m-slate)" marker-end="url(#m-slate)"/>
+  <text x="818" y="120" class="edge-lbl">Query</text>
+
+  <path d="M 802 310 L 898 310" class="arr-green" marker-end="url(#m-green)"/>
+  <text x="814" y="298" class="edge-green">Filter</text>
+
+  <!-- ARROWS: 3 -> 4 -->
+  <path d="M 1198 282 L 1246 282 L 1246 132 L 1294 132" class="arr-blue" marker-end="url(#m-blue)"/>
+  <text x="1256" y="120" class="edge-lbl">WS</text>
+
+  <path d="M 1198 332 L 1294 332" class="arr-green" marker-end="url(#m-green)"/>
+  <text x="1210" y="320" class="edge-green">3-Field</text>
+</svg>

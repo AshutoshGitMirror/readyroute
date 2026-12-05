@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadyRoute — Architecture</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --real: #15803d;
+      --real-bg: #f0fdf4;
+      --sim: #b45309;
+      --sim-bg: #fffbeb;
+      --stub: #b91c1c;
+      --stub-bg: #fef2f2;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --soft: #1e293b;
+        --border: #273449;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --real: #4ade80;
+        --real-bg: rgba(34, 197, 94, 0.12);
+        --sim: #fbbf24;
+        --sim-bg: rgba(245, 158, 11, 0.12);
+        --stub: #f87171;
+        --stub-bg: rgba(239, 68, 68, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 32px 18px 72px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+
+    h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 1.02rem; }
+    h2 { margin: 42px 0 14px; font-size: 1.25rem; letter-spacing: -0.01em; }
+
+    .note {
+      background: var(--sim-bg);
+      border-left: 3px solid var(--sim);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 0.98rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .real { color: var(--real); background: var(--real-bg); }
+    .sim  { color: var(--sim);  background: var(--sim-bg); }
+    .stub { color: var(--stub); background: var(--stub-bg); }
+
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    li { margin-bottom: 4px; }
+
+    /* Simple Flow Steps */
+    .steps { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .num {
+      width: 28px; height: 28px; line-height: 28px;
+      text-align: center; border-radius: 999px;
+      background: var(--soft); color: var(--accent);
+      font-weight: 700; font-size: 0.85rem;
+    }
+    .step strong { display: block; font-size: 0.96rem; }
+
+    /* Stats */
+    .stat-val { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* Progressive Disclosure */
+    details {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+    details[open] summary { margin-bottom: 8px; }
+    code, pre { font-family: var(--mono); font-size: 0.82rem; }
+    code { background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      margin: 6px 0 0;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.88rem;
+    }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--soft); }
+    tr:last-child td { border-bottom: none; }
+    .r { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      object-position: top;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      cursor: zoom-in;
+    }
+    dialog#lightbox {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      padding: 14px;
+      max-width: 94vw;
+      max-height: 92vh;
+    }
+    dialog#lightbox::backdrop { background: rgba(0, 0, 0, 0.72); }
+    dialog#lightbox img { max-width: 90vw; max-height: 80vh; display: block; border-radius: 8px; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>ReadyRoute</h1>
+  <p class="sub">Pick the right hospital, not just the closest one—and warn the ER with zero patient PII.</p>
+
+  <div class="note">
+    <strong>Honest scope:</strong> Working prototype, not a clinical product.
+    <em>Simulated results from seeded synthetic data; not evidence of real-world impact.</em>
+  </div>
+
+  <!-- 1. BIG PICTURE -->
+  <h2>1. The 4 Layers</h2>
+  <div class="grid-4">
+    <div class="box">
+      <h3>1. Apps (<code>web/</code>)</h3>
+      <p class="muted">Crew PWA, Dispatcher map, Hospital inbox, 3-field Family link.</p>
+    </div>
+    <div class="box">
+      <h3>2. API (<code>api/</code>)</h3>
+      <p class="muted">FastAPI + WebSockets, role locks, pre-alert filter, diversion.</p>
+    </div>
+    <div class="box">
+      <h3>3. Brain (<code>matching/</code>, <code>routing/</code>)</h3>
+      <p class="muted">Deterministic readiness ranker + traffic/flood ETA model.</p>
+    </div>
+    <div class="box">
+      <h3>4. Data (<code>citypacks/</code>, <code>simulator/</code>)</h3>
+      <p class="muted">Mumbai (36) &amp; Tinyville (6) packs + ground-truth sim.</p>
+    </div>
+  </div>
+
+  <!-- 2. REAL VS SIMULATED VS STUBBED -->
+  <h2>2. Real vs. Simulated vs. Stubbed</h2>
+  <div class="grid-3">
+    <div class="box">
+      <span class="tag real">Real</span>
+      <ul>
+        <li>36 Mumbai hospital coords/names (OpenStreetMap)</li>
+        <li>Full-stack FastAPI + React + MapLibre + SW</li>
+        <li>22 pytest + 2 Playwright browser tests pass</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag sim">Simulated</span>
+      <ul>
+        <li>Capabilities, bed counts, staff &amp; blood feeds</li>
+        <li>Traffic multipliers &amp; 4 flood hotspots</li>
+        <li>2,000+ test cases &amp; 6-hospital Tinyville</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag stub">Stubbed Here</span>
+      <ul>
+        <li>No Docker/PostGIS/OSRM (uses SQLite + 1.4x geom)</li>
+        <li>SMS/WhatsApp prints to console only</li>
+        <li>Clinical rules await doctor sign-off</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. FLOW -->
+  <h2>3. How One Emergency Flows</h2>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <div><strong>3-Tap Intake</strong><span class="muted">Condition &rarr; Age &rarr; GPS (350ms fallback). <em>Nearest ED</em> escape is always 1–2 taps away.</span></div>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <div><strong>Rank Top 3</strong><span class="muted">Matches capability + fresh bed/CT feeds + flood-aware ETA. <strong>Unknown &ne; Zero.</strong></span></div>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <div><strong>Go &rarr; Hold &amp; Pre-Alert</strong><span class="muted">20m soft bed hold, 3-field family link, and 11-field zero-PII hospital alert.</span></div>
+    </div>
+    <div class="step">
+      <span class="num">4</span>
+      <div><strong>Diversion (&lt;2s)</strong><span class="muted">If hospital taps <em>Cannot Accept</em>, backend excludes it and dispatches next best.</span></div>
+    </div>
+    <div class="step">
+      <span class="num">5</span>
+      <div><strong>Offline Safe</strong><span class="muted">Service Worker caches cards; IndexedDB replays <code>Go</code>/<code>Arrived</code> in order on reconnect.</span></div>
+    </div>
+  </div>
+
+  <details>
+    <summary>See API routes, WebSockets &amp; fault fallback</summary>
+    <ul>
+      <li><code>POST /api/cases</code>, <code>POST /api/cases/{id}/actions</code>, <code>POST /api/hospitals/{id}/readiness</code>, <code>POST /api/admin/purge-expired</code></li>
+      <li>WebSockets: <code>/ws/dispatcher</code> and <code>/ws/hospital/{id}</code> (scoped by <code>X-Role</code> + <code>X-Hospital-Id</code>)</li>
+      <li>Fallback on failure or &gt;3s timeout: shows nearest EDs under <code>"Readiness unavailable: nearest emergency departments shown"</code></li>
+    </ul>
+  </details>
+
+  <!-- 4. BRAIN DETAILS (EXPANDABLE) -->
+  <h2>4. Inside the Engine (Expand as Needed)</h2>
+
+  <details>
+    <summary>Matching Math (7-step deterministic ranker, zero wall-clock calls)</summary>
+    <pre>1. Capability Gate: Filter by static condition_requirements.yaml.
+2. Fresh-Zero Gate: Reject ONLY on fresh 0/false within TTL (unknown/stale falls back to priors).
+3. Decay &amp; Holds:   w = exp(-age / TTL) if age &lt;= 3*TTL else 0; subtract active 20m soft holds.
+4. Readiness:       P_ready = prod(p_hard) * (1 - 0.15 * (1 - mean(p_soft))).
+5. Expected TTC:    E[TTC] = P_ready * ETA_p50 + (1 - P_ready) * (ETA_p50 + 10m + T_alt).
+6. Risk Score:      score = E[TTC] + kappa * (ETA_p90 - ETA_p50).
+7. Hysteresis:      Mid-trip switch requires &gt;= 4m AND &gt;= 15% improvement.</pre>
+  </details>
+
+  <details>
+    <summary>Routing &amp; ML ETA (OSRM fallback + Ridge regression)</summary>
+    <ul>
+      <li><strong>Route chain:</strong> Local OSRM (off here) &rarr; Public OSRM (off) &rarr; <code>1.4x</code> Haversine at <code>30 km/h</code> &times; <code>0.85</code> ambulance factor + Shapely flood detours.</li>
+      <li><strong>ML Residual (<code>eta_model.py</code>):</strong> Two deterministic <code>Ridge(alpha=1.0)</code> models trained on 400 synthetic Mumbai trips (circular validation) adjust ETA within <code>[-8%, +15%]</code> and widen p90 spread in rush hour/monsoon.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Privacy &amp; Offline Mechanics (Zero-PII + FIFO outbox)</summary>
+    <ul>
+      <li><code>PreAlertPayload</code> (<code>extra="forbid"</code>): strictly 11 non-identifying fields (bands only; no names, phones, Aadhaar, or notes).</li>
+      <li><strong>Family link:</strong> strictly <code>destination</code>, <code>eta</code>, <code>status</code>. Clinical fields purge 24h after close.</li>
+      <li><strong>Offline:</strong> <code>web/public/sw.js</code> + chained IndexedDB writes (<code>db.ts</code>) + server <code>idempotency_key</code> dedupe.</li>
+      <li>Follows data-minimisation, purpose-limitation &amp; storage-limitation principles of India’s DPDP Act, 2023 (no compliance claimed).</li>
+    </ul>
+  </details>
+
+  <!-- 5. HONEST RESULTS -->
+  <h2>5. Synthetic Benchmark Results (2,000 Cases)</h2>
+  <div class="grid-3" style="margin-bottom:12px;">
+    <div class="box">
+      <div class="stat-val" style="color:var(--real);">41.9% &rarr; 0.7%</div>
+      <p class="muted">Mismatch drop vs. Nearest ED (B0)</p>
+    </div>
+    <div class="box">
+      <div class="stat-val" style="color:var(--accent);">-26.8% TTC</div>
+      <p class="muted">17.17m vs. 23.46m (B0)</p>
+    </div>
+    <div class="box">
+      <div class="stat-val" style="color:var(--sim);">+0.65m</div>
+      <p class="muted">Extra TTC vs. Static B1 (16.52m) due to conservative risk penalty</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Experiment</th>
+        <th>Policy</th>
+        <th class="r">Mean TTC</th>
+        <th class="r">Mismatch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Main (n=2,000)</td><td>B0 Nearest ED</td><td class="r">23.46m</td><td class="r">41.9%</td></tr>
+      <tr><td>Main (n=2,000)</td><td>B1 Static Capability Match</td><td class="r">16.52m</td><td class="r">1.4%</td></tr>
+      <tr><td>Main (n=2,000)</td><td><strong>ReadyRoute</strong></td><td class="r">17.17m</td><td class="r"><strong>0.7%</strong></td></tr>
+      <tr><td>Feeds Down / Stale / Noise (500 ea.)</td><td>ReadyRoute</td><td class="r">17.3–18.0m</td><td class="r">0.4–0.6%</td></tr>
+      <tr><td>ML Ablation (n=1,000)</td><td>Ridge ON vs OFF</td><td class="r">P90 cov: 88.1% vs 82.0%</td><td class="r">MAE: 2.72 vs 2.71m</td></tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>What doesn’t work &amp; verification record (tag m9)</summary>
+    <ul>
+      <li><strong>Checks:</strong> <code>TMPDIR=/tmp .venv/bin/pytest -v</code> (22 passed), Playwright E2E (2 passed), <code>make audit</code> (0 issues), pre-reg hashes in <code>eval/PREREG.md</code>.</li>
+      <li><strong>Gaps:</strong> No live hospital feeds, no local OSRM/PostGIS/Docker, console-only SMS/WhatsApp stub, unvalidated clinical weights, Playwright needs <code>TMPDIR=/tmp</code>.</li>
+    </ul>
+  </details>
+
+  <!-- 6. LIVE USER FLOW SCREENSHOTS -->
+  <h2>6. User Flow in Action (Live Screenshots)</h2>
+  <p class="muted" style="margin-bottom:10px;">Captured from the running local app (<code>uvicorn</code> + built Vite bundle, synthetic data). Click any screenshot to enlarge.</p>
+
+  <div class="shots">
+    <div class="shot">
+      <div class="shot-head"><span class="num">1</span> Crew 3-Tap Intake &amp; Top 3</div>
+      <img src="screenshots/01_crew_intake.png" alt="Crew PWA 3-tap intake showing Top 3 ranked Mumbai hospitals" onclick="openZoom(this)" />
+      <p class="muted">Stroke &rarr; Adult &rarr; GPS surfaces Top 3 hospitals with ETA, confidence &amp; feed age.</p>
+    </div>
+
+    <div class="shot">
+      <div class="shot-head"><span class="num">2</span> Active Dispatch &amp; Override</div>
+      <img src="screenshots/02_crew_active.png" alt="Crew PWA active dispatch with Arrived, 1-tap override chips, and Family Link" onclick="openZoom(this)" />
+      <p class="muted">Tapping <strong>Go</strong> places a 20m hold, generates a family link, and keeps 1-tap overrides ready.</p>
+    </div>
+
+    <div class="shot">
+      <div class="shot-head"><span class="num">3</span> Family Tracker (3 Fields)</div>
+      <img src="screenshots/05_family_tracker.png" alt="Family Tracker showing strictly Destination, ETA, and Status" onclick="openZoom(this)" />
+      <p class="muted">Read-only view shows only Destination, ETA, and Status—zero clinical PII.</p>
+    </div>
+
+    <div class="shot wide">
+      <div class="shot-head"><span class="num">4</span> Hospital ER Inbox &amp; 10s Readiness</div>
+      <img src="screenshots/03_hospital_dashboard.png" alt="Hospital Dashboard receiving zero-PII pre-alert with prep checklist and readiness steppers" onclick="openZoom(this)" />
+      <p class="muted">Assigned hospital receives the zero-PII pre-alert over WebSocket with a <em>Cannot Accept</em> diversion button.</p>
+    </div>
+
+    <div class="shot wide">
+      <div class="shot-head"><span class="num">5</span> Dispatcher Console &amp; Live Mumbai Map</div>
+      <img src="screenshots/04_dispatcher_console.png" alt="Dispatcher Console with MapLibre Mumbai hospitals, monsoon toggle, and active case" onclick="openZoom(this)" />
+      <p class="muted">Live Mumbai hospital/closure map, Monsoon toggle, active cases, and Data Sources disclosure.</p>
+    </div>
+  </div>
+
+  <dialog id="lightbox" onclick="this.close()">
+    <img id="zoom-img" src="" alt="" />
+    <p id="zoom-cap" class="muted" style="margin-top:8px;"></p>
+  </dialog>
+
+  <script>
+    function openZoom(img) {
+      document.getElementById("zoom-img").src = img.src;
+      document.getElementById("zoom-cap").textContent = img.alt;
+      document.getElementById("lightbox").showModal();
+    }
+  </script>
+
+  <footer>
+    ReadyRoute (tag <code>m9</code>) &middot; Decision support only; not a substitute for clinical judgement.
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: readyroute-mumbai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: CITY_PACK
+        value: mumbai
